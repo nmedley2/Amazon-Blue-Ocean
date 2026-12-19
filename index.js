@@ -23,7 +23,7 @@ app.get('/', (req, res) => {
 app.get('/customers', async (req, res) => {
   console.log('Attempting to get all Customers');
 
-  const { data, error } = await supabase.from('customer').select();
+  const { data, error } = await supabase.from('customers').select();
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
@@ -37,7 +37,7 @@ app.get('/customers', async (req, res) => {
   }
 });
 
-app.post('/customer', async (req, res) => {
+app.post('/customers', async (req, res) => {
   console.log('Attempting to add Customer');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 

@@ -35,11 +35,15 @@ async function displaySearch(){
     const tableHeadingReviewCount = document.createElement('th');
     tableHeadingReviewCount.innerHTML = 'Review Count';
 
+    const tableHeadingButton = document.createElement('th')
+    tableHeadingButton.innerHTML = 'Add Product to Compare'
+
     tableRow.appendChild(tableHeadingProductName);
     tableRow.appendChild(tableHeadingImage);
     tableRow.appendChild(tableHeadingPrice);
     tableRow.appendChild(tableHeadingReviews);
     tableRow.appendChild(tableHeadingReviewCount);
+    tableRow.appendChild(tableHeadingButton)
     
     table.appendChild(tableRow);
 
@@ -102,16 +106,18 @@ async function displaySearch(){
 
     document.getElementById("competition").innerHTML = `Competition Score: ${competition_score * 100}/100`
     document.getElementById("interest").innerHTML = `Consumer Interest: ${consumerInterest} sales in past month`
-    document.getElementById("price").innerHTML = `Average Price: ${averaged_price}`
+    document.getElementById("price").innerHTML = `Average Price: $${averaged_price}`
 
     //populating top product table
     products.forEach((product) => {
         const productTableRow = document.createElement('tr');
         const productTableName = document.createElement('td');
+        productTableName.setAttribute('id', product['asin'])
         const productTableImage = document.createElement('td');
         const productTablePrice = document.createElement('td');
         const productTableReviews = document.createElement('td');
         const productTableReviewCount = document.createElement('td');
+        const productTableButton = document.createElement('td')
         
 
         if (product['rating'] >= 4.5 & product['reviews_count'] >= average_reviews & product["title"] != null & product['price'] != null){
@@ -121,11 +127,27 @@ async function displaySearch(){
         productTableReviews.innerHTML = product['rating']
         productTableReviewCount.innerHTML = product['reviews_count'];
 
+        //so users can add a product for comparison
+        productTableButton.innerHTML = `<button value='${product['asin']}'>Add</button>`
+        productTableButton.setAttribute('id', `${product["asin"]}`)
+        let selection = document.getElementById('userSelection')
+        selection.value = []
+        //have to use a query selector because button is inner html
+        //.this gets the current button
+        productTableButton.querySelector('button').addEventListener('click', function(){
+            console.log(this.value)
+            if ((this.value in selection.value) == false){
+                selection.value.push(this.value)
+                selection.innerHTML += ` ${this.value}`
+                console.log(selection.value)
+            }
+        })
         productTableRow.appendChild(productTableName);
         productTableRow.appendChild(productTableImage);
         productTableRow.appendChild(productTablePrice);
         productTableRow.appendChild(productTableReviews);
-         productTableRow.appendChild(productTableReviewCount);
+        productTableRow.appendChild(productTableReviewCount);
+        productTableRow.appendChild(productTableButton);
 
         table.appendChild(productTableRow);
     }})
@@ -141,21 +163,6 @@ async function displaySearch(){
     addSearchDataToDatabase(formatted, average_reviews, average_ratings, averaged_price, consumerInterest, best_product_name, competition_score, best_product_img)
 
 }
-function loading(){
-    document.getElementById("loadingImage").style.display="block"
-    displaySearch()
-}
-
-function getUserSearchTerm(){
-    //user search bar for analysis page
-    console.log("Getting search term")
-    searched = document.getElementById("searched_product").value
-    trimmed_search = searched.trim()
-    formatted_search = trimmed_search.replace(/ /g, "+")
-    console.log(`Formatted: ${formatted_search}`)
-    
-    window.location.href = `analysis.html?term=${formatted_search}`
-} 
 function getAverageRating(list){
     // shoutout https://calculator.academy/average-rating-calculator-star-rating/
     greatReviews = 0 // x > 4
@@ -225,7 +232,28 @@ async function addSearchDataToDatabase(product, revAvg, ratAvg, priAvg, interest
   
 
 }
+function goToComparison(){
+    console.log('redirecting to comparison page')
+    let values = document.getElementById('userSelection').value
+    
+    window.location.href = `product_comparison.html?term=${values}`
+}
 
+function loading(){
+    document.getElementById("loadingImage").style.display="block"
+    displaySearch()
+}
+
+function getUserSearchTerm(){
+    //user search bar for analysis page
+    console.log("Getting search term")
+    searched = document.getElementById("searched_product").value
+    trimmed_search = searched.trim()
+    formatted_search = trimmed_search.replace(/ /g, "+")
+    console.log(`Formatted: ${formatted_search}`)
+    
+    window.location.href = `analysis.html?term=${formatted_search}`
+} 
 window.onload = function(){
     loading()
 }

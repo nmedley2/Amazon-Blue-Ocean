@@ -7,3 +7,15 @@ function getUserSearchTerm(){
     
     window.location.href = `analysis.html?term=${formatted_search}`
 } 
+
+async function displayUserActivities(){
+    await fetch('/searched_product_data')
+    .then((result) => result.json())
+    .then((resultJson) => {
+      console.log(`Result JSON`, resultJson);
+    })
+}
+
+window.onload = function(){
+    displayUserActivities()
+}

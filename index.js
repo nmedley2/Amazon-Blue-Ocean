@@ -57,26 +57,27 @@ app.post('/searched_product_data', async (req, res) => {
   console.log('Attempting to add search data to database');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
-
-  /* if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-    });
-    return;
-  } */
-
+    const productName = req.body.productName; //add protections later
+    const reviewAvg = req.body.reviewAvg;
+    const ratingAvg = req.body.ratingAvg;
+    const priceAvg = req.body.priceAvg;
+    const consumerInterest = req.body.consumerInterest;
+    const bestProduct = req.body.bestProduct;
+    const competitionScore = req.body.competitionScore;
+    const bestProductImg = req.body.bestProductImg;
+  
   const { data, error } = await supabase
     .from('searched_product_data')
     .insert([
       {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
+        product_name: productName,
+        review_average: reviewAvg,
+        consumer_interest: consumerInterest,
+        competition_score: competitionScore,
+        best_product: bestProduct,
+        rating_average: ratingAvg,
+        price_average: priceAvg,
+        best_product_img: bestProductImg
       },
     ])
     .select();

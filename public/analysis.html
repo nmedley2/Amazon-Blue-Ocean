@@ -43,8 +43,8 @@
             <form onsubmit="productChart();return false">
                 <label for="chartType">What data would you like to see</label>
                 <select id="chartType">
-                    <option value="price">Price</option>
                     <option value="ratings">Ratings and Price</option>
+                    <option value="price">Price</option>
                     <!--add more later-->
                 </select>
                 <button type="submit">Search</button>
@@ -78,7 +78,8 @@
                 product_data.forEach((product) =>{
                     let productBubble = {
                         x: product["price"],
-                        y: product["rating"]
+                        y: product["rating"],
+                        r: 5
                     }
                     productBubbleData.push(productBubble)
                     productDataPrice.push(product['price'])

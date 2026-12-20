@@ -48,6 +48,8 @@ async function displaySearch(){
     let totalReviews = 0
     let all_reviews = []
     let totalPrice = 0
+    let best_product_name = products[0]["title"]
+    let best_product_img = products[0]["image"]
     products.forEach((product) => {
 
         let salesString = product['sales_volume']
@@ -135,6 +137,9 @@ async function displaySearch(){
       } 
     document.getElementById('tableContainer').appendChild(table)
 
+    //adding to server
+    addSearchDataToDatabase(formatted, average_reviews, average_ratings, averaged_price, consumerInterest, best_product_name, competition_score, best_product_img)
+
 }
 function loading(){
     document.getElementById("loadingImage").style.display="block"
@@ -197,6 +202,30 @@ function getSalesVolumeNum(salesString){
             }
 }
 }
+
+async function addSearchDataToDatabase(product, revAvg, ratAvg, priAvg, interest, best_product, competition_score, img) {
+    console.log("attempting to add data to database")
+    await fetch(`/searched_product_data`, {
+    method: 'POST',
+    body: JSON.stringify({
+      productName: product,
+      reviewAvg: revAvg,
+      ratingAvg: ratAvg,
+      priceAvg: priAvg,
+      consumerInterest : interest,
+      bestProduct: best_product,
+      competitionScore:competition_score,
+      bestProductImg: img
+    }),
+    headers: {
+      'content-type': 'application/json',
+    },
+    
+  }).then((result) => result.json());
+  
+
+}
+
 window.onload = function(){
     loading()
 }

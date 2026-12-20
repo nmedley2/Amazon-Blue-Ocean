@@ -2,9 +2,49 @@
     <head>
         <title>Amazon's Blue Ocean - Analysis</title>
         <link rel="stylesheet" href="blue_ocean.css">
-        <script src="blue_ocean_script.js" defer></script>
+        <script src="analysis.js" defer></script>
     </head>
     <body>
-        <h1>ANALYSIS</h1>
+        <div id="intro">
+            <h1>ANALYSIS</h1>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="homepage.html">Home</a>
+                    </li>
+                    <li>
+                        <a href="about.html">About</a>
+                    </li>
+                </ul>
+            </nav>
+            <form method="GET" onsubmit="getUserSearchTerm(); return false">
+                <label for="searched_product">What are you looking for?:</label>
+                <br>
+                <input type="text" id="searched_product" required>
+                <button type="submit">Search</button>
+            </form>
+            <hr>
+            <h1 id="term"></h1>
+        </div>
+        <div id="scoreContainers">
+            <ul>
+                <li>
+                    <p id="competition">Competition:</p>
+                </li>
+                <li>
+                    <p id="interest">Consumer Interest:</p>
+                </li>
+                <li>
+                    <p id="price">Average Price:</p>
+                </li>
+            </ul>
+        </div>
+        <div id="chartContainer">
+            <chart id="productChart">placeholder</chart>
+        </div>
+        <div id="tableContainer">
+            <h3>Top Products</h3>
+            <img id="loadingImage" src="https://media.tenor.com/hlKEXPvlX48AAAAj/loading-loader.gif">
+        </div>
     </body>
 </html>

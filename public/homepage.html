@@ -6,5 +6,32 @@
     </head>
     <body>
         <h1>HOME</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="homepage.html">Home</a>
+                </li>
+                <li>
+                    <a href="about.html">About</a>
+                </li>
+            </ul>
+        </nav>
+        <div id="mainContentArea">
+            <div id="searchArea">
+                <form method="GET" onsubmit="getUserSearchTerm(); return false">
+                    <label for="searched_product">What are you looking for?:</label>
+                    <br>
+                    <input type="text" id="searched_product" required> 
+                    <!--add query injection protection later-->
+                    <br>
+                    <hr>
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+        <div id="siteInformation">
+            <h3>site information</h3>
+            <p>placeholder</p>
+        </div>
     </body>
 </html>

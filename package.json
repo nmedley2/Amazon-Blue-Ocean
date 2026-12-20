@@ -21,6 +21,7 @@
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
+    "amazon-scraper-api-sdk": "^0.2.0",
     "body-parser": "^2.4.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",

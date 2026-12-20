@@ -36,7 +36,7 @@ app.get('/amazonscraper/search', async (req, res) => {
     res.json(response);
 })
 
-app.get('/customers', async (req, res) => {
+/* app.get('/customers', async (req, res) => {
   console.log('Attempting to get customer info');
 
   const { data, error } = await supabase.from('customers').select();
@@ -149,7 +149,7 @@ app.post('/customers', async (req, res) => {
     console.log(`Saved Data: ${JSON.stringify(data)}`);
     res.json(data);
   }
-});
+}); */
 
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);

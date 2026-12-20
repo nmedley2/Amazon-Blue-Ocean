@@ -28,7 +28,7 @@ async function displaySearch(){
     tableHeadingPrice.innerHTML = 'Price';
 
     const tableHeadingReviews = document.createElement('th');
-    tableHeadingReviews.innerHTML = 'Reviews';
+    tableHeadingReviews.innerHTML = 'Rating';
 
     const tableHeadingReviewCount = document.createElement('th');
     tableHeadingReviewCount.innerHTML = 'Review Count';
@@ -71,10 +71,15 @@ async function displaySearch(){
     console.log(`Consumer Interest: ${consumerInterest}`)
     console.log(`Total Reviews: ${totalReviews}`)
     console.log(`Total Price: ${totalPrice}`)
-    console.log(`All averaged reviews: ${all_reviews}`)
+    console.log(`All ratings: ${all_reviews}`)
+    const average_ratings = getAverageRating(all_reviews)
     const averaged_price = Math.round((totalPrice / products.length) * 100) / 100
+    const average_reviews = Math.round((totalReviews / products.length) * 100) / 100
     console.log(`Average Price: ${averaged_price}`)
+    console.log(`Average Reviews: ${average_reviews}`)
+    console.log(`Average Rating: ${average_ratings}`)
 
+    
     products.forEach((product) => {
         const productTableRow = document.createElement('tr');
         const productTableName = document.createElement('td');
@@ -84,7 +89,7 @@ async function displaySearch(){
         const productTableReviewCount = document.createElement('td');
         
 
-        if (product['rating'] >= 4.5 & product['reviews_count'] >= 1000 & product["title"] != null){
+        if (product['rating'] >= 4.5 & product['reviews_count'] >= average_reviews & product["title"] != null){
         productTableName.innerHTML = product['title'];
         productTableImage.innerHTML = `<img src='${product['image']}'>`;
         productTablePrice.innerHTML = product['price'];
@@ -120,6 +125,34 @@ function getUserSearchTerm(){
     
     window.location.href = `analysis.html?term=${formatted_search}`
 } 
+function getAverageRating(list){
+    // shoutout https://calculator.academy/average-rating-calculator-star-rating/
+    greatReviews = 0 // x > 4
+    groodReviews = 0 
+    goodReviews = 0 // 4 > x > 3
+    alrightReviews = 0 // 3 > x > 2
+    mediocreReviews = 0 // 2 > x > 1
+    badReviews = 0 // 1 > x > 0
+    
+    list.forEach((rating) => {
+        if (rating >= 4.5){
+            greatReviews += 1
+        } else if (rating >= 4 & rating < 4.5){
+            groodReviews += 1
+        } else if (rating >= 3 & rating < 4){
+            goodReviews += 1
+        } else if (rating >= 2 & rating < 3){
+            alrightReviews += 1
+        } else if (rating >= 1 & rating < 2){
+            mediocreReviews += 1
+        } else{
+            badReviews += 1
+        }
+    })
+    //for simplicity it will only use 1, 2, 3, 4, 5
+    const average = ((greatReviews * 5)+(groodReviews * 4.5)+(goodReviews * 4)+(alrightReviews * 3)+(mediocreReviews * 2)+(badReviews * 1))/list.length
+    return average
+}
 
 window.onload = function(){
     loading()

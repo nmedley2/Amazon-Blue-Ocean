@@ -40,11 +40,66 @@
             </ul>
         </div>
         <div id="chartContainer">
-            <chart id="productChart">placeholder</chart>
+            <form onsubmit="productChart();return false">
+                <label for="chartType">What data would you like to see</label>
+                <select id="chartType">
+                    <option value="price">Price</option>
+                    <option value="ratings">Ratings</option>
+                    <!--add more later-->
+                </select>
+                <button type="submit">Search</button>
+            </form>
+            <canvas id="productChart">placeholder</canvas>
         </div>
         <div id="tableContainer">
             <h3>Top Products</h3>
             <img id="loadingImage" src="https://media.tenor.com/hlKEXPvlX48AAAAj/loading-loader.gif">
         </div>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+        <script>
+            async function productChart(){
+                //bin histogram chart for prices
+                //top product charts by checking ratings, and how much was bought
+                //
+                const params = window.location.search
+                console.log(params)
+                formatted = params.replace(/\+/g, ' ')
+                formatted = formatted.replace('?term=','')
+                //api data
+                const response = await fetch(`/amazonscraper/search?term=${formatted}`)
+                
+                const data = await response.json()
+                
+                let productData = []
+                let productLabels = []
+                //if document.getElementbyID blah blah blah make different chart
+                product_data = data.products
+                product_data.forEach((product) =>{
+                    productData.push(product['price'])
+                    productLabels.push(product['title'])
+                })
+                console.log(productData)
+                console.log(productLabels)
+
+                const ctx = document.getElementById('productChart')
+                
+                const chart = Chart.getChart("productChart")
+                
+                if (chart != null){chart.destroy()}
+
+                new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: productLabels,
+                    datasets: [
+                {
+                label: 'Price',
+                data: productData,
+                borderWidth: 1,
+                },
+                ],
+                }})
+            }
+        </script>
     </body>
 </html>

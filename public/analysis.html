@@ -29,7 +29,7 @@
         <div id="scoreContainers">
             <ul>
                 <li>
-                    <p id="competition">Competition:</p>
+                    <p id="competition">Competition Score:</p>
                 </li>
                 <li>
                     <p id="interest">Consumer Interest:</p>
@@ -44,7 +44,7 @@
                 <label for="chartType">What data would you like to see</label>
                 <select id="chartType">
                     <option value="price">Price</option>
-                    <option value="ratings">Ratings</option>
+                    <option value="ratings">Ratings and Price</option>
                     <!--add more later-->
                 </select>
                 <button type="submit">Search</button>
@@ -70,15 +70,22 @@
                 
                 const data = await response.json()
                 
-                let productData = []
+                let productDataPrice = []
+                let productBubbleData = []
                 let productLabels = []
-                //if document.getElementbyID blah blah blah make different chart
+                //if document.getElementbyID different blah blah blah make different chart
                 product_data = data.products
                 product_data.forEach((product) =>{
-                    productData.push(product['price'])
+                    let productBubble = {
+                        x: product["price"],
+                        y: product["rating"]
+                    }
+                    productBubbleData.push(productBubble)
+                    productDataPrice.push(product['price'])
                     productLabels.push(product['title'])
                 })
-                console.log(productData)
+                console.log(productDataPrice)
+                console.log(productBubbleData)
                 console.log(productLabels)
 
                 const ctx = document.getElementById('productChart')
@@ -86,19 +93,49 @@
                 const chart = Chart.getChart("productChart")
                 
                 if (chart != null){chart.destroy()}
+                let userChartChoice = document.getElementById("chartType").value
 
-                new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: productLabels,
-                    datasets: [
-                {
-                label: 'Price',
-                data: productData,
-                borderWidth: 1,
-                },
-                ],
-                }})
+                if (userChartChoice == "ratings"){
+                    new Chart(ctx, {
+                    type: 'bubble',
+                    data: {
+                        labels: productLabels,
+                        datasets: [
+                    {
+                    label: 'Price',
+                    data: productBubbleData,
+                    borderWidth: 1,
+                    }]
+                    },
+                    options: {
+                        scales: {
+                            x: { title: { display: true, text: 'Price' } },
+                            y: { title: { display: true, text: 'Ratings' }
+                         }
+                    }
+                    }
+                })
+                
+                } else if(userChartChoice == "price") {
+                    new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: productLabels,
+                        datasets: [
+                    {
+                    label: 'Price',
+                    data: productDataPrice,
+                    borderWidth: 1,
+                    }]
+                    },
+                    options: {
+                        scales: {
+                            y: { title: { display: true, text: 'Price' }
+                         }
+                    }
+                    }
+                })
+                }
             }
         </script>
     </body>

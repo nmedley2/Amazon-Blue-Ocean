@@ -36,10 +36,10 @@ app.get('/amazonscraper/search', async (req, res) => {
     res.json(response);
 })
 
-/* app.get('/customers', async (req, res) => {
-  console.log('Attempting to get customer info');
+app.get('/searched_product_data', async (req, res) => {
+  console.log('Attempting to get past searched product info');
 
-  const { data, error } = await supabase.from('customers').select();
+  const { data, error } = await supabase.from('searched_product_data').select();
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
@@ -53,25 +53,25 @@ app.get('/amazonscraper/search', async (req, res) => {
   }
 });
 
-app.post('/customers', async (req, res) => {
-  console.log('Attempting to add Customer');
+app.post('/searched_product_data', async (req, res) => {
+  console.log('Attempting to add search data to database');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
   const firstName = req.body.firstName;
   const lastName = req.body.lastName;
   const state = req.body.state;
 
-  if (!isValidStateAbbreviation(state)) {
+  /* if (!isValidStateAbbreviation(state)) {
     console.log(`State: ${state} is Invalid`);
     res.statusCode = 400;
     res.json({
       message: `${state} is not a valid 2 Letter Abbreviation for a state`,
     });
     return;
-  }
+  } */
 
   const { data, error } = await supabase
-    .from('customer')
+    .from('searched_product_data')
     .insert([
       {
         customer_first_name: firstName,
@@ -93,7 +93,7 @@ app.post('/customers', async (req, res) => {
   }
 });
 
-//Template files
+/*//Template files
 app.get('/customers', async (req, res) => {
   console.log('Attempting to get all Customers');
 

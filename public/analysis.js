@@ -142,6 +142,7 @@ async function displaySearch(){
                 console.log(selection.value)
             }
         })
+
         productTableRow.appendChild(productTableName);
         productTableRow.appendChild(productTableImage);
         productTableRow.appendChild(productTablePrice);
@@ -159,6 +160,9 @@ async function displaySearch(){
       } 
     document.getElementById('tableContainer').appendChild(table)
 
+    //sending data to html for charting to not repeat calculations
+    let chartData = document.getElementById('chartData')
+    chartData.value = [average_reviews,average_ratings,averaged_price, competition_score]
     //adding to server
     addSearchDataToDatabase(formatted, average_reviews, average_ratings, averaged_price, consumerInterest, best_product_name, competition_score, best_product_img)
 
@@ -256,4 +260,5 @@ function getUserSearchTerm(){
 } 
 window.onload = function(){
     loading()
+    //productChart()
 }

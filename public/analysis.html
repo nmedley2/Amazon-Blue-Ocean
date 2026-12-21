@@ -48,11 +48,11 @@
                 <label for="chartType">What data would you like to see</label>
                 <select id="chartType">
                     <option value="ratings">Ratings and Price</option>
-                    <option value="price">Price</option>
-                    <!--add more later-->
+                    <option value="price">Max Price</option>
                 </select>
                 <button type="submit">Search</button>
             </form>
+            <p id="chartData"></p>
             <canvas id="productChart">placeholder</canvas>
         </div>
         <div id="tableContainer">
@@ -74,9 +74,17 @@
                 
                 const data = await response.json()
                 
+                //bubble
                 let productDataPrice = []
                 let productBubbleData = []
                 let productLabels = []
+                //historic
+                let productMaxPrice = []
+                let productNormalPrice = []
+                let historicLabels = []
+                //histogram not adding due to time constraints
+
+
                 //if document.getElementbyID different blah blah blah make different chart
                 product_data = data.products
                 product_data.forEach((product) =>{
@@ -88,6 +96,11 @@
                     productBubbleData.push(productBubble)
                     productDataPrice.push(product['price'])
                     productLabels.push(product['title'])
+                    if (product['highest_price'] != null){
+                        historicLabels.push(product['asin'])
+                        productMaxPrice.push(product['highest_price'])
+                        productMaxPrice.push(product['price'])
+                    }
                 })
                 console.log(productDataPrice)
                 console.log(productBubbleData)
@@ -96,10 +109,9 @@
                 const ctx = document.getElementById('productChart')
                 
                 const chart = Chart.getChart("productChart")
-                
-                if (chart != null){chart.destroy()}
-                let userChartChoice = document.getElementById("chartType").value
+                 if (chart != null){chart.destroy()}
 
+                let userChartChoice = document.getElementById('chartType').value
                 if (userChartChoice == "ratings"){
                     new Chart(ctx, {
                     type: 'bubble',
@@ -119,29 +131,27 @@
                          }
                     }
                     }
-                })
-                
-                } else if(userChartChoice == "price") {
+                })} else if(userChartChoice == "price") {
+                    const data = {
+  labels: historicLabels,
+  datasets: [{
+    label: 'Max Price',
+    data: productMaxPrice,
+    fill: false,
+    borderColor: 'rgb(75, 192, 192)',
+    tension: 0.1
+  }]
+};
                     new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: productLabels,
-                        datasets: [
-                    {
-                    label: 'Price',
-                    data: productDataPrice,
-                    borderWidth: 1,
-                    }]
-                    },
+                    type: 'line',
+                    data: data,
                     options: {
                         scales: {
-                            y: { title: { display: true, text: 'Price' }
+                            y: { title: { display: true, text: 'Max Price'}
                          }
                     }
                     }
-                })
-                }
-            }
+                })}}
         </script>
     </body>
 </html>

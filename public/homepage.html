@@ -1,6 +1,11 @@
 <html>
     <head>
         <title>Amazon's Blue Ocean - Home</title>
+         <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+        />
+        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
         <link rel="stylesheet" href="blue_ocean.css">
         <script src="blue_ocean_script.js" defer></script>
     </head>
@@ -34,8 +39,53 @@
             <h3>site information</h3>
             <p>placeholder</p>
         </div>
-        <div id="homeChart">
-            <!--Make a chart of products and competition scores-->
+        <div id="topSearches">
+            <h3>Top User Searches:</h3>
+            <p>swipe images!</p>
+             <div class="swiper">
+            <!-- Additional required wrapper -->
+            <div class="swiper-wrapper">
+            <!-- Slides -->
+            <div class="swiper-slide" id="slide1">
+                <img src="" loading="lazy" />
+                <h3 class="slide-title"></h3>
+                <p class="slide-desc"></p>
+                <div class="swiper-lazy-preloader"></div>
+            </div>
+            <div class="swiper-slide" id="slide2">
+                <img src="" loading="lazy" />
+                <h3 class="slide-title"></h3>
+                <p class="slide-desc"></p>
+                <div class="swiper-lazy-preloader"></div>
+            </div>
+            <div class="swiper-slide" id="slide3">
+                <img src="" loading="lazy" />
+                <h3 class="slide-title"></h3>
+                <p class="slide-desc"></p>
+                <div class="swiper-lazy-preloader"></div>
+            </div>
+            <div class="swiper-slide" id="slide4">
+                <img src="" loading="lazy" />
+                <h3 class="slide-title"></h3>
+                <p class="slide-desc"></p>
+                <div class="swiper-lazy-preloader"></div>
+            </div>
+            <div class="swiper-slide" id="slide5">
+                <img src="" loading="lazy" />
+                <h3 class="slide-title"></h3>
+                <p class="slide-desc"></p>
+                <div class="swiper-lazy-preloader"></div>
+            </div>
+            <!-- If we need pagination -->
+            <div class="swiper-pagination"></div>
+
+            <!-- If we need navigation buttons -->
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+
+            <!-- If we need scrollbar -->
+            <div class="swiper-scrollbar"></div>
+            </div>
         </div>
     </body>
 </html>

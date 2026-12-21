@@ -260,5 +260,5 @@ function getUserSearchTerm(){
 } 
 window.onload = function(){
     loading()
-    //productChart()
+    productChart()
 }

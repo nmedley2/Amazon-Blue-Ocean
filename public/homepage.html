@@ -10,7 +10,7 @@
         <script src="blue_ocean_script.js" defer></script>
     </head>
     <body>
-        <h1>HOME</h1>
+        <h1 id="introText">HOME</h1>
         <nav>
             <ul>
                 <li>
@@ -21,7 +21,7 @@
                 </li>
             </ul>
         </nav>
-        <div id="mainContentArea">
+        <div id="intro">
             <div id="searchArea">
                 <!--MAKE A PREVIOUSLY SEARCHED FOR BY USING GET IN SUPABASE-->
                 <form method="GET" onsubmit="getUserSearchTerm(); return false">
@@ -30,14 +30,32 @@
                     <input type="text" id="searched_product" required> 
                     <!--add query injection protection later-->
                     <br>
-                    <hr>
                     <button type="submit">Search</button>
                 </form>
             </div>
+            <hr>
         </div>
         <div id="siteInformation">
             <h3>site information</h3>
-            <p>placeholder</p>
+            <p>Welcome!</p>
+            <p>This site is for anyone who wants to see how products are performing on the Amazon Marketplace</p>
+            <p>My hope is that it gives you some insight into the viability of the product you searched</p>
+            <p>I.E. if you were to compete in the same market how likely you are to succeed: explained more in <a href="about.html">About</a></p>
+            <br>
+            <p>Search for any product and see its:
+            <ul>
+                <li>
+                    <p>trends through charts</p>
+                </li>
+                <li>
+                    <p>the top products performing better than the rest</p>
+                </li>
+                <li>
+                    <p>Key stats that determine it's competitiveness</p>
+                </li>
+            </ul>
+            <br>
+            <p>Due to time constraints I was unable to complete product comparisons.</p>
         </div>
         <div id="topSearches">
             <h3>Top User Searches:</h3>

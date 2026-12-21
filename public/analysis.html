@@ -5,8 +5,7 @@
         <script src="analysis.js" defer></script>
     </head>
     <body>
-        <div id="intro">
-            <h1>ANALYSIS</h1>
+            <h1 id="introText">ANALYSIS</h1>
             <nav>
                 <ul>
                     <li>
@@ -17,15 +16,18 @@
                     </li>
                 </ul>
             </nav>
+        <div id="intro">
             <form method="GET" onsubmit="getUserSearchTerm(); return false">
-                <label for="searched_product">What are you looking for?:</label>
+                <label for="searched_product">What else are you looking for?:</label>
                 <br>
                 <input type="text" id="searched_product" required>
+                <br>
                 <button type="submit">Search</button>
             </form>
             <hr>
+         </div>
             <h1 id="term"></h1>
-        </div>
+
         <div id="scoreContainers">
             <ul>
                 <li>
@@ -54,6 +56,7 @@
             </form>
             <p id="chartData"></p>
             <canvas id="productChart">placeholder</canvas>
+            <hr>
         </div>
         <div id="tableContainer">
             <h3>Top Products</h3>

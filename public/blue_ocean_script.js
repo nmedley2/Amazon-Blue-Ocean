@@ -45,6 +45,8 @@ async function displayUserActivities(){
                 if (search['product_name'] == lowCompetitionSearch['product_name']){
                     found = true
                 }
+                //probably a better way than constantly iterating
+                lowCompetition.sort((a,b) => b['competition_score']-a['competition_score'])
             })
             if (found == false){
                 lowCompetition.push(search)
